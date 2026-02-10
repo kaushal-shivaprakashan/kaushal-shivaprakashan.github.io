@@ -2,278 +2,213 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Kaushal Shivaprakashan — Data Engineer. Building scalable, production-grade data pipelines across cloud and distributed systems." />
-  <title>Kaushal Shivaprakashan | Data Engineer</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kaushal Shivaprakashan | Data Engineering Systems</title>
+  <meta name="description" content="Interactive system diagrams showcasing production-grade data engineering architectures." />
   <link rel="stylesheet" href="styles.css" />
-  <meta property="og:title" content="Kaushal Shivaprakashan | Data Engineer" />
-  <meta property="og:description" content="Scalable, production-grade data platforms for analytics, BI, and ML." />
-  <meta property="og:type" content="website" />
 </head>
+
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand__title">Kaushal Shivaprakashan</div>
+      <div class="brand__subtitle">Data Engineer • Cloud & Distributed Systems</div>
+    </div>
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="Home">
-        <span class="brand-mark">KS</span>
-        <span class="brand-text">Kaushal Shivaprakashan</span>
-      </a>
+    <div class="controls">
+      <div class="toggle-group">
+        <span class="label">Mode</span>
+        <button class="chip is-active" data-mode="streaming" id="modeStreaming">Streaming</button>
+        <button class="chip" data-mode="batch" id="modeBatch">Batch</button>
+      </div>
 
-      <nav class="nav" aria-label="Primary">
-        <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu">
-          <span class="sr-only">Toggle navigation</span>
-          <span class="hamburger" aria-hidden="true"></span>
-        </button>
-        <ul id="nav-menu" class="nav-menu">
-          <li><a href="#about">About</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#contact" class="pill">Contact</a></li>
-        </ul>
-      </nav>
+      <div class="toggle-group">
+        <span class="label">Layer</span>
+        <button class="chip is-active" data-layer="all" id="layerAll">All</button>
+        <button class="chip" data-layer="bronze" id="layerBronze">Bronze</button>
+        <button class="chip" data-layer="silver" id="layerSilver">Silver</button>
+        <button class="chip" data-layer="gold" id="layerGold">Gold</button>
+      </div>
+
+      <div class="toggle-group">
+        <span class="label">Lineage</span>
+        <button class="chip" id="btnLineage">Highlight</button>
+        <button class="chip" id="btnClear">Clear</button>
+      </div>
     </div>
   </header>
 
-  <main id="main">
-    <!-- HERO -->
-    <section id="top" class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">Data Engineer • Cloud & Distributed Systems</p>
+  <main class="layout">
+    <section class="canvas">
+      <div class="canvas__title">
+        <h1>Interactive System Diagram</h1>
+        <p>Hover nodes for quick stats • Click nodes for deep dive • Toggle views for batch/streaming and medallion layers.</p>
+      </div>
 
-          <h1 class="hero-title">
-            I build <span class="accent">scalable</span>, <span class="accent">reliable</span> data platforms
-            for analytics, BI, and ML.
-          </h1>
+      <div class="diagram-wrap" id="diagramWrap">
+        <!-- Tooltip -->
+        <div class="tooltip" id="tooltip" role="tooltip" aria-hidden="true"></div>
 
-          <p class="hero-subtitle">
-            Batch + streaming pipelines • Spark • Kafka • Airflow • dbt • AWS/Azure/Snowflake
-          </p>
+        <!-- Inline SVG Diagram -->
+        <svg id="arch" viewBox="0 0 1200 560" xmlns="http://www.w3.org/2000/svg" aria-label="Data platform architecture diagram" role="img">
 
-          <div class="hero-cta">
-            <a class="btn primary" href="#projects">View projects</a>
-            <a class="btn ghost" href="#contact">Get in touch</a>
-          </div>
+          <!-- Background -->
+          <rect x="0" y="0" width="1200" height="560" class="svg-bg"/>
 
-          <div class="quick-links" aria-label="Quick links">
-            <a href="https://linkedin.com/in/kaushal-shivaprakash" target="_blank" rel="noreferrer">LinkedIn</a>
-            <span aria-hidden="true">•</span>
-            <a href="https://github.com/kaushal-shivaprakashan" target="_blank" rel="noreferrer">GitHub</a>
-            <span aria-hidden="true">•</span>
-            <a href="https://www.kaggle.com/kaushal07" target="_blank" rel="noreferrer">Kaggle</a>
-            <span aria-hidden="true">•</span>
-            <a href="mailto:kaushal.shivaprakashan@gmail.com">Email</a>
-          </div>
-        </div>
+          <!-- Lanes -->
+          <g class="lane">
+            <rect x="30" y="70" width="1140" height="130" rx="18" class="lane-box lane-source"/>
+            <text x="60" y="105" class="lane-title">Sources</text>
 
-        <div class="hero-card">
-          <div class="photo-wrap">
-            <img src="assets/profile.jpeg" alt="Kaushal standing outdoors in winter" loading="eager" />
-          </div>
-          <div class="hero-meta">
-            <div class="meta-row">
-              <span class="meta-label">Location</span>
-              <span class="meta-value">Seattle / Bellevue, WA</span>
-            </div>
-            <div class="meta-row">
-              <span class="meta-label">Focus</span>
-              <span class="meta-value">Pipeline reliability, performance, cost</span>
-            </div>
-            <div class="meta-row">
-              <span class="meta-label">Specialties</span>
-              <span class="meta-value">Spark Streaming • Kafka • Airflow • dbt</span>
-            </div>
-          </div>
-        </div>
+            <rect x="30" y="215" width="1140" height="120" rx="18" class="lane-box lane-ingest"/>
+            <text x="60" y="250" class="lane-title">Ingestion & Processing</text>
+
+            <rect x="30" y="350" width="1140" height="180" rx="18" class="lane-box lane-storage"/>
+            <text x="60" y="385" class="lane-title">Storage, Modeling & Consumption (Medallion)</text>
+          </g>
+
+          <!-- Edges (paths) -->
+          <g id="edges">
+            <!-- sources -> kafka -->
+            <path class="edge" id="edge-app-kafka" d="M 220 145 C 320 145, 360 260, 460 260" />
+            <path class="edge" id="edge-crm-kafka" d="M 220 120 C 330 120, 360 260, 460 260" />
+            <path class="edge" id="edge-pay-kafka" d="M 220 170 C 320 170, 360 260, 460 260" />
+
+            <!-- kafka -> spark -->
+            <path class="edge" id="edge-kafka-spark" d="M 620 260 C 700 260, 700 260, 780 260" />
+
+            <!-- spark -> bronze -->
+            <path class="edge" id="edge-spark-bronze" d="M 920 260 C 980 260, 980 410, 1040 410" />
+
+            <!-- bronze -> silver -->
+            <path class="edge" id="edge-bronze-silver" d="M 1010 410 C 900 410, 820 450, 720 450" />
+
+            <!-- silver -> gold -->
+            <path class="edge" id="edge-silver-gold" d="M 660 450 C 560 450, 520 450, 420 450" />
+
+            <!-- gold -> bi -->
+            <path class="edge" id="edge-gold-bi" d="M 360 450 C 260 450, 240 450, 160 450" />
+
+            <!-- gold -> ml -->
+            <path class="edge" id="edge-gold-ml" d="M 360 450 C 260 450, 240 495, 160 495" />
+
+            <!-- orchestration/obs (dashed) -->
+            <path class="edge edge-dashed" id="edge-airflow-spark" d="M 620 300 C 700 320, 760 320, 840 300" />
+            <path class="edge edge-dashed" id="edge-observability-all" d="M 1035 480 C 900 520, 650 525, 160 520" />
+          </g>
+
+          <!-- Nodes -->
+          <g class="nodes">
+
+            <!-- Sources -->
+            <g class="node layer-none" id="node-app" data-node="app" transform="translate(80,105)">
+              <rect width="160" height="60" rx="14"/>
+              <text x="80" y="36">Apps / Web</text>
+            </g>
+
+            <g class="node layer-none" id="node-crm" data-node="crm" transform="translate(80,80)">
+              <rect width="160" height="60" rx="14"/>
+              <text x="80" y="36">CRM / SaaS</text>
+            </g>
+
+            <g class="node layer-none" id="node-pay" data-node="pay" transform="translate(80,130)">
+              <rect width="160" height="60" rx="14"/>
+              <text x="80" y="36">Payments API</text>
+            </g>
+
+            <!-- Ingestion / Processing -->
+            <g class="node layer-none" id="node-kafka" data-node="kafka" transform="translate(460,230)">
+              <rect width="160" height="60" rx="14"/>
+              <text x="80" y="36">Kafka</text>
+            </g>
+
+            <g class="node layer-none" id="node-airflow" data-node="airflow" transform="translate(460,290)">
+              <rect width="160" height="60" rx="14"/>
+              <text x="80" y="36">Airflow</text>
+            </g>
+
+            <g class="node layer-none" id="node-spark" data-node="spark" transform="translate(780,230)">
+              <rect width="160" height="60" rx="14"/>
+              <text x="80" y="36">Spark Streaming</text>
+            </g>
+
+            <!-- Medallion -->
+            <g class="node layer-bronze" id="node-bronze" data-node="bronze" transform="translate(1040,380)">
+              <rect width="140" height="60" rx="14"/>
+              <text x="70" y="36">Bronze</text>
+            </g>
+
+            <g class="node layer-silver" id="node-silver" data-node="silver" transform="translate(580,420)">
+              <rect width="140" height="60" rx="14"/>
+              <text x="70" y="36">Silver</text>
+            </g>
+
+            <g class="node layer-gold" id="node-gold" data-node="gold" transform="translate(280,420)">
+              <rect width="140" height="60" rx="14"/>
+              <text x="70" y="36">Gold (DW)</text>
+            </g>
+
+            <g class="node layer-none" id="node-bi" data-node="bi" transform="translate(60,420)">
+              <rect width="140" height="50" rx="14"/>
+              <text x="70" y="31">BI</text>
+            </g>
+
+            <g class="node layer-none" id="node-ml" data-node="ml" transform="translate(60,475)">
+              <rect width="140" height="50" rx="14"/>
+              <text x="70" y="31">ML / Features</text>
+            </g>
+
+            <g class="node layer-none" id="node-obs" data-node="obs" transform="translate(980,460)">
+              <rect width="200" height="60" rx="14"/>
+              <text x="100" y="36">Observability</text>
+            </g>
+
+          </g>
+        </svg>
       </div>
     </section>
 
-    <!-- ABOUT -->
-    <section id="about" class="section">
-      <div class="container">
-        <h2 class="section-title">About</h2>
-        <div class="card">
-          <p>
-            I'm a Data Engineer who builds production-grade data pipelines and analytics-ready datasets.
-            I’ve worked on near-real-time streaming systems and batch ELT workflows that support KPI tracking and
-            decision-making across large volumes of events.
-          </p>
-          <p class="muted">
-            I’m strongest when the requirements are messy: ambiguous stakeholder questions, inconsistent event schemas,
-            pipeline failures, or expensive queries. I bring structure—clean modeling, quality checks, and performance tuning.
-          </p>
+    <aside class="panel" id="panel" aria-live="polite">
+      <div class="panel__header">
+        <div>
+          <div class="panel__kicker">Node Details</div>
+          <div class="panel__title" id="panelTitle">Click a node</div>
+        </div>
+        <button class="icon-btn" id="panelClose" aria-label="Close details">✕</button>
+      </div>
+
+      <div class="badges" id="panelBadges"></div>
+
+      <div class="panel__body">
+        <div class="tabs">
+          <button class="tab is-active" data-tab="overview">Overview</button>
+          <button class="tab" data-tab="reliability">Reliability</button>
+          <button class="tab" data-tab="observability">Observability</button>
+          <button class="tab" data-tab="tradeoffs">Trade-offs</button>
+        </div>
+
+        <div class="tab-panels">
+          <div class="tab-panel is-active" id="tab-overview"></div>
+          <div class="tab-panel" id="tab-reliability"></div>
+          <div class="tab-panel" id="tab-observability"></div>
+          <div class="tab-panel" id="tab-tradeoffs"></div>
         </div>
       </div>
-    </section>
 
-    <!-- SKILLS -->
-    <section id="skills" class="section alt">
-      <div class="container">
-        <h2 class="section-title">Skills</h2>
-        <div class="grid-3">
-          <div class="card">
-            <h3>Core</h3>
-            <ul class="tags">
-              <li>Python</li><li>SQL</li><li>Spark (Batch/Streaming)</li><li>Spark SQL</li><li>Kafka</li>
-              <li>Airflow</li><li>dbt</li><li>ETL/ELT</li><li>Data Quality</li>
-            </ul>
-          </div>
-
-          <div class="card">
-            <h3>Cloud & Warehousing</h3>
-            <ul class="tags">
-              <li>AWS (S3, EC2, Lambda)</li><li>Azure</li><li>Snowflake</li><li>Redshift</li>
-              <li>PostgreSQL</li><li>MySQL</li><li>MongoDB</li>
-            </ul>
-          </div>
-
-          <div class="card">
-            <h3>Analytics & Delivery</h3>
-            <ul class="tags">
-              <li>Star Schema</li><li>SCD Type 2</li><li>Power BI</li><li>Tableau</li>
-              <li>CI/CD</li><li>IAM / Access Controls</li><li>Docker</li><li>Kubernetes</li>
-            </ul>
-          </div>
-        </div>
+      <div class="panel__footer">
+        <div class="hint">Tip: Use <b>Highlight</b> to show upstream/downstream lineage for the selected node.</div>
       </div>
-    </section>
-
-    <!-- EXPERIENCE -->
-    <section id="experience" class="section">
-      <div class="container">
-        <h2 class="section-title">Experience</h2>
-
-        <div class="timeline">
-          <article class="timeline-item card">
-            <div class="timeline-head">
-              <h3>Data Engineer — Cognizant Technology Solutions</h3>
-              <p class="muted">Feb 2023 – Jul 2024</p>
-            </div>
-            <ul class="bullets">
-              <li>Built near-real-time streaming pipelines with <strong>Kafka</strong> + <strong>Spark Structured Streaming</strong> with checkpointing and schema enforcement.</li>
-              <li>Developed batch and incremental ELT with <strong>dbt on Redshift</strong> and Spark SQL; modeled <strong>28+</strong> fact/dim tables using <strong>Star Schema</strong> + <strong>SCD Type 2</strong>.</li>
-              <li>Orchestrated streaming jobs, transformations, and backfills with <strong>Airflow</strong>, adding reconciliation and data quality checks.</li>
-              <li>Optimized Spark and warehouse queries to improve dashboard performance and reliability for BI stakeholders.</li>
-            </ul>
-          </article>
-
-          <article class="timeline-item card">
-            <div class="timeline-head">
-              <h3>Graduate Data Engineering Researcher — University at Buffalo</h3>
-              <p class="muted">Buffalo, NY</p>
-            </div>
-            <ul class="bullets">
-              <li>Built Spark-based pipelines for large datasets and packaged reproducible workflows with Docker.</li>
-              <li>Designed ETL orchestration patterns and delivered curated datasets for analytics and ML.</li>
-            </ul>
-          </article>
-
-          <article class="timeline-item card">
-            <div class="timeline-head">
-              <h3>Undergraduate Research Assistant — VTU</h3>
-              <p class="muted">Feb 2020 – Dec 2022</p>
-            </div>
-            <ul class="bullets">
-              <li>Built an IoT telemetry pipeline for soil/temperature/humidity signals and standardized time-series data for downstream analytics.</li>
-              <li>Exposed curated metrics via REST APIs and documented schemas/data flows for dashboards.</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- PROJECTS -->
-    <section id="projects" class="section alt">
-      <div class="container">
-        <div class="section-head">
-          <h2 class="section-title">Projects</h2>
-          <p class="muted">A few portfolio highlights (replace links with your repos/demo pages).</p>
-        </div>
-
-        <div class="grid-3">
-          <article class="card project">
-            <h3>Amazon Sales & Supply Chain Data Platform (AWS)</h3>
-            <p class="muted">Event-driven ingestion + curated analytics layer for logistics insights.</p>
-            <ul class="tags">
-              <li>Lambda</li><li>S3</li><li>Athena</li><li>Snowflake</li><li>Redshift</li>
-            </ul>
-            <div class="project-links">
-              <a href="#" aria-disabled="true">GitHub</a>
-              <a href="#" aria-disabled="true">Demo</a>
-            </div>
-          </article>
-
-          <article class="card project">
-            <h3>Real-Time Streaming ETL</h3>
-            <p class="muted">High-throughput ingestion with retries, checkpointing, and replay-safe semantics.</p>
-            <ul class="tags">
-              <li>Kafka</li><li>Spark Streaming</li><li>Airflow</li><li>Data Quality</li>
-            </ul>
-            <div class="project-links">
-              <a href="#" aria-disabled="true">GitHub</a>
-              <a href="#" aria-disabled="true">Write-up</a>
-            </div>
-          </article>
-
-          <article class="card project">
-            <h3>NVIDIA GPU Benchmark Model + API</h3>
-            <p class="muted">Classification model with feature engineering improvements and API serving.</p>
-            <ul class="tags">
-              <li>Python</li><li>Modeling</li><li>REST API</li><li>Evaluation</li>
-            </ul>
-            <div class="project-links">
-              <a href="#" aria-disabled="true">GitHub</a>
-              <a href="#" aria-disabled="true">Demo</a>
-            </div>
-          </article>
-        </div>
-
-        <div class="note card subtle">
-          <p><strong>Tip:</strong> Replace project placeholders with real repo links + 1 screenshot each. Recruiters click fast.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section id="contact" class="section">
-      <div class="container">
-        <h2 class="section-title">Contact</h2>
-
-        <div class="contact-grid">
-          <div class="card">
-            <h3>Let’s talk</h3>
-            <p class="muted">Open to Data Engineering / Analytics Engineering / Platform roles.</p>
-            <div class="contact-actions">
-              <a class="btn primary" href="mailto:kaushal.shivaprakashan@gmail.com">Email me</a>
-              <a class="btn ghost" href="https://linkedin.com/in/kaushal-shivaprakash" target="_blank" rel="noreferrer">LinkedIn</a>
-            </div>
-            <p class="tiny muted">Prefer GitHub? Check the repos and pinned projects.</p>
-          </div>
-
-          <div class="card">
-            <h3>Links</h3>
-            <ul class="links">
-              <li><a href="https://github.com/kaushal-shivaprakashan" target="_blank" rel="noreferrer">GitHub</a></li>
-              <li><a href="https://www.kaggle.com/kaushal07" target="_blank" rel="noreferrer">Kaggle</a></li>
-              <li><a href="mailto:kaushal.shivaprakashan@gmail.com">kaushal.shivaprakashan@gmail.com</a></li>
-            </ul>
-            <p class="tiny muted">Want a downloadable resume button? Add your PDF to <code>/assets</code> and link it here.</p>
-          </div>
-        </div>
-      </div>
-    </section>
+    </aside>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p class="muted">© <span id="year"></span> Kaushal Shivaprakashan. Built with plain HTML/CSS/JS.</p>
-      <a class="back-to-top" href="#top">Back to top ↑</a>
-    </div>
+  <footer class="footer">
+    <span>© <span id="year"></span> Kaushal Shivaprakashan</span>
+    <span class="dot">•</span>
+    <a href="mailto:kaushal.shivaprakashan@gmail.com">kaushal.shivaprakashan@gmail.com</a>
+    <span class="dot">•</span>
+    <a href="https://linkedin.com/in/kaushal-shivaprakash" target="_blank" rel="noreferrer">LinkedIn</a>
+    <span class="dot">•</span>
+    <a href="https://github.com/kaushal-shivaprakashan" target="_blank" rel="noreferrer">GitHub</a>
   </footer>
 
   <script src="script.js"></script>
